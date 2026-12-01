@@ -3,7 +3,220 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FloraDisk</title>
+    <meta
+      name="description"
+      content="Gérez facilement votre pépinière : suivez votre inventaire, surveillez vos stocks, consultez les indicateurs clés et les conditions météorologiques pour mieux prendre soin de vos plantes."
+    />
+    <title>FloraDesk — Gestion Intelligente de Pépinière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body></body>
+  <body class="max-w-[1600px] mx-auto font-['Poppins']">
+    <header>
+      <div
+        class="border border-b shadow-[3px_-3px_16px_0_rgba(0,0,0,0.2)] px-7 py-3 flex justify-between items-center"
+      >
+        <img
+          src="./assets/images/FloraDesk_Botanical_Wordmark-removebg-preview.png"
+          class="w-40 h-auto object-contain"
+        />
+        <img
+          src="./assets/images/Minimal Green Profile Avatar Badge.png"
+          class="w-[72px] h-auto object-contain justify-self-end"
+        />
+      </div>
+    </header>
+    <div class="flex min-h-screen">
+      <aside class="shrink-0 w-64 p-5 border border-r">
+        <div
+          class="flex gap-3 items-center rounded-2xl mb-4 border px-2 py-1 text-[#165b21] hover:bg-[#165b21] hover:text-white group"
+        >
+          <div
+            class="rounded-2xl w-9 h-9 bg-[#165b21] p-2 flex items-center group-hover:bg-[#57b03f]"
+          >
+            <img src="./assets/images/home.png" />
+          </div>
+          <div class="text-center font-bold text-[14px]">Tableau de board</div>
+        </div>
+        <div
+          class="flex gap-3 items-center rounded-2xl mb-4 border px-2 py-1 text-[#165b21] hover:bg-[#165b21] hover:text-white group"
+        >
+          <div
+            class="rounded-2xl w-9 h-9 bg-[#165b21] p-2 flex items-center group-hover:bg-[#57b03f]"
+          >
+            <img src="./assets/images/plus.png" />
+          </div>
+          <div class="text-center font-bold text-[14px]">
+            Ajouter une plante
+          </div>
+        </div>
+        <div
+          class="flex gap-3 items-center rounded-2xl border px-2 py-1 text-[#165b21] hover:bg-[#165b21] hover:text-white group"
+        >
+          <div
+            class="rounded-2xl w-9 h-9 bg-[#165b21] p-2 flex items-center group-hover:bg-[#57b03f]"
+          >
+            <img src="./assets/images/parametre (3).png" class="" />
+          </div>
+          <div class="text-center font-bold text-[14px]">Paramètre</div>
+        </div>
+      </aside>
+      <main class="flex-1 min-w-0">
+        <section class="m-2 relative">
+          <img
+            src="./assets/images/Untitled Design (1).png"
+            class="rounded-lg w-full h-48"
+          />
+          <div class="absolute top-6 left-7">
+            <h1 class="font-bold text-3xl mb-3 flex gap-2">
+              Bienvenue sur FloraDesk<img
+                src="./assets/images/plante.png"
+                class="w-6 h-6 mt-1"
+              />
+            </h1>
+            <p class="font-bold text-sm">
+              Gérez facilement votre pépinère et prenez soin de vos plantes.
+            </p>
+          </div>
+        </section>
+
+        <!-- dashboard -->
+
+        <div class="grid grid-cols-[3fr_1fr] items-start gap-2 mx-2">
+          <!-- left side -->
+
+          <div class="min-w-0 flex flex-col gap-4">
+            <!-- statistics -->
+
+            <section
+              class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold"
+            >
+              <!-- total de reference -->
+              <div class="rounded-xl border p-3 flex items-center gap-3">
+                <div
+                  class="shrink-0 rounded-full w-12 h-12 bg-[#57b03f]/20 p-3"
+                >
+                  <img src="./assets/images/plante.png" alt="" />
+                </div>
+
+                <div class="min-w-0">
+                  <p class="text-gray-500">Total des références</p>
+
+                  <div class="flex items-center gap-2 mt-1">
+                    <span id="total-plants" class="text-xl">24</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- quantite totale -->
+              <div class="rounded-xl border p-3 flex items-center gap-3">
+                <div
+                  class="shrink-0 rounded-full w-12 h-12 bg-[#57b03f]/20 p-3"
+                >
+                  <img src="./assets/images/cube.png" alt="" />
+                </div>
+
+                <div class="min-w-0">
+                  <p class="text-gray-500">Quantité totale</p>
+
+                  <div class="flex items-center gap-2 mt-1">
+                    <span id="total-quantity" class="text-xl">412</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- valeur total -->
+              <div class="rounded-xl border p-3 flex items-center gap-3">
+                <div
+                  class="shrink-0 rounded-full w-12 h-12 bg-[#57b03f]/20 p-3"
+                >
+                  <img src="./assets/images/pieces-de-monnaie.png" alt="" />
+                </div>
+
+                <div class="min-w-0">
+                  <p class="text-gray-500">Valeur totale</p>
+
+                  <div class="flex items-center gap-2 mt-1">
+                    <span id="total-value" class="text-xl">6 328 DH</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- section filter -->
+            <section class="flex flex-col gap-3">
+              <!-- filter -->
+              <div
+                class="flex flex-wrap items-center gap-2 border rounded-xl p-3"
+              >
+                <!-- titre -->
+                <div class="flex gap-2">
+                  <img src="./assets/images/pot-de-fleur.png" />
+                  <h3 class="font-bold">Inventaire des plantes</h3>
+                </div>
+                <!-- search bar -->
+                <div
+                  class="border rounded-xl flex items-center gap-2 px-2 py-1 min-w-0"
+                >
+                  <img
+                    src="./assets/images/Minimalist Black Magnifying Glass Icon.png"
+                    class="w-6 h-6 shrink-0"
+                    alt="Search"
+                  />
+                  <input
+                    type="search"
+                    placeholder="Rechercher..."
+                    class="flex-1 min-w-0 w-full outline-none border-none "
+                  />
+                </div>
+                <!-- category -->
+                 <div class="border rounded-xl flex items-center gap-2 px-2 py-1 min-w-0">
+                  <button>catégories</button>
+                  <img src="./assets/images/fleche-droite.png" class="w-3 h-3">
+                 </div>
+                 <!-- filter -->
+                  <div class="border rounded-xl flex items-center gap-2 px-2 py-1 min-w-0">
+                    <button>Trier par</button>
+                    <img src="./assets/images/fleche-droite.png">
+                  </div>
+              </div>
+
+              <!-- section cards -->
+
+              <div
+                id=" plants-div"
+                class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 border rounded-xl"
+              ></div>
+            </section>
+          </div>
+
+          <!-- right side -->
+          <aside class="min-w-0 flex-flex-col gap-4">
+            <!-- meteo -->
+
+            <section
+              class="flex flex-col border rounded-lg items-center px-2 pt-2 gap-20 min-w-0"
+            >
+              <h3 class="font-bold text-md text-center">
+                Méteo à <span id="city"> Safi</span>
+              </h3>
+              <div id="meteo-infos"></div>
+              <div
+                id="conseil"
+                class="flex items-center w-full mb-1 border rounded-md p-2 bg-[#57b03f]/20"
+              >
+                <img src="./assets/images/ampoule.png" class="w-9 h-9" />
+                Conseil!
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
 </html>
