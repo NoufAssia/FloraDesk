@@ -1,6 +1,7 @@
 import { dataFetch } from "./api/plantsApi.js";
 import { getData, saveData } from "./storage/storage.js";
 import { render } from "./ui/render.js";
+import { references } from "./ui/statics.js";
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
@@ -13,9 +14,11 @@ async function init() {
     if (!data) {
       data = await dataFetch();
       saveData(data);
-      render(data);
-      console.log("success", data);
     }
+
+    render(data);
+    references(data);
+    console.log("success", data);
   } catch (error) {
     console.error("failed", error.message);
     errorMsg.textContent = error.message;
