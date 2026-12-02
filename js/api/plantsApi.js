@@ -8,17 +8,16 @@ export async function dataFetch() {
     // console.log("http ok", response.ok);
     if (!response.ok) {
       if (response.status === 404) {
-        throw new Error("Plants not found. Please try again.");
+        throw new Error("Plantes introuvables. Veuillez réessayer.");
       }
       if (response.status === 500) {
-        throw new Error("Server error. we're working to fix it.");
+        throw new Error("Erreur serveur. Nous travaillons à sa résolution.");
       }
-      throw new Error("Something went wrong. Please try again.");
+      throw new Error("Un problème est survenu. Veuillez réessayer.");
     }
-    const plants = await response.json();
-    localStorage.setItem("data", JSON.stringify(plants));
-    console.log("data received:", plants);
-    return plants;
+    const data = await response.json();
+    console.log("data received:", data);
+    return data.plants;
   } catch (error) {
     console.error("API Error:", error);
     throw error;
