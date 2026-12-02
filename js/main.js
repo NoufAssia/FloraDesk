@@ -1,15 +1,21 @@
 import { dataFetch } from "./api/plantsApi.js";
+import { getData, saveData } from "./storage/storage.js";
+import { render } from "./ui/render.js";
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
 const errorMsg = document.querySelector("#error-message");
 // const retryBtn = document.querySelector("#retry-btn");
 
-async function manageError() {
+async function init() {
   try {
-    const data = await dataFetch();
-
-    console.log("success", data);
+    let data = getData();
+    if (!data) {
+      data = await dataFetch();
+      saveData(data);
+      render(data);
+      console.log("success", data);
+    }
   } catch (error) {
     console.error("failed", error.message);
     errorMsg.textContent = error.message;
@@ -19,4 +25,4 @@ async function manageError() {
     // });
   }
 }
-manageError();
+init();
