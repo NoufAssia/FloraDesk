@@ -1,13 +1,14 @@
 // save data in localstorage
-
+ let key = "plants";
+ 
 export function saveData(plants){
-    localStorage.setItem("Data", JSON.stringify(plants));
+    localStorage.setItem(key, JSON.stringify(plants));
 }
 
 
 // get data from localstorage
 
-let key = "plants";
+
 
 export function getData(){
 const saved = localStorage.getItem(key);
@@ -17,7 +18,7 @@ if(!saved){
 }
 
 try{
-    const data = JSON.parse(key);
+    const data = JSON.parse(saved);
     return data;
 }
 catch{
