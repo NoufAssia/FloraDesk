@@ -132,7 +132,7 @@
             <!-- section filter -->
             <section aria-label="filters" class="flex flex-col gap-3">
               <!-- filter -->
-              <div
+              <div id="filter-bar"
                 class="flex flex-wrap justify-center sm:justify-start items-center gap-2 border rounded-xl p-3"
               >
                 <!-- titre -->
@@ -149,14 +149,14 @@
                     class="w-6 h-6 shrink-0"
                     alt=""
                   />
-                  <input
+                  <input id="search"
                     type="search"
                     placeholder="Rechercher..."
                     class="flex-1 min-w-0 w-full outline-none "
                   />
                 </div>
                 <!-- category -->
-                <div
+                <div id="category"
                   class="border rounded-lg flex items-center gap-2 px-2 py-1 min-w-0 focus-within:ring-2 focus-within:ring-[#57b03f]"
                 >
                   <button aria-haspopup="listbox" aria-expanded="false" class="outline-none">
@@ -169,7 +169,7 @@
                   />
                 </div>
                 <!-- filter -->
-                <div
+                <div id="filters"
                   class="border rounded-lg flex items-center gap-2 px-2 py-1 min-w-0 focus-within:ring-2 focus-within:ring-[#57b03f]"
                 >
                   <button aria-haspopup="listbox" aria-expanded="false" class="outline-none">

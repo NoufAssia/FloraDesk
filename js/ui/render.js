@@ -12,6 +12,7 @@ export function render(data) {
     const card = document.createElement("article");
 
     card.className = "border rounded-xl p-2 flex flex-col gap-2";
+    card.dataset.id = plant.id;
 
     const img = document.createElement("img");
     img.src = plant.image;
@@ -37,7 +38,7 @@ export function render(data) {
 
     const prix = document.createElement("span");
     prix.id = "prix";
-    prix.textContent = `prix: ${plant.price} DH`;
+    prix.textContent = `Prix: ${plant.price} DH`;
     prix.className = "text-sm text-gray-700 pl-2";
 
     const div = document.createElement("div");
