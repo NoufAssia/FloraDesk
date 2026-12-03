@@ -27,17 +27,14 @@ export function render(data) {
     title.className = "font-bold text-sm text-center ";
 
     const category = document.createElement("span");
-    category.id = "category";
     category.textContent = plant.category;
     category.className = "p-2 rounded-2xl w-fit  bg-[#57b03f]/20 text-xs ";
 
     const quantity = document.createElement("span");
-    quantity.id = "quantity";
     quantity.textContent = `Stock: ${plant.quantity}`;
     quantity.className = "text-sm text-gray-700 pl-2";
 
     const prix = document.createElement("span");
-    prix.id = "prix";
     prix.textContent = `Prix: ${plant.price} DH`;
     prix.className = "text-sm text-gray-700 pl-2";
 
@@ -46,13 +43,13 @@ export function render(data) {
 
     const editBtn = document.createElement("button");
     editBtn.textContent = "Modifier";
-    editBtn.id = "modifier";
+    editBtn.dataset.action = "modifier";
     editBtn.className =
       "rounded-lg bg-[#58a413] px-2 py-[6px] text-[#ffffff]  text-sm hover:bg-[#2b6902] hover:focus-within:ring-[#2b6902] focus-within:ring-2 focus-within:ring-[#58a413] outline-none";
 
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Supprimer";
-    deleteBtn.id = "Supprimer";
+    deleteBtn.dataset.action = "delete";
     deleteBtn.className =
       "rounded-lg bg-[#9A5B3C] px-2 py-[6px] text-[#ffffff] text-sm hover:bg-[#5C4033] hover:focus-within:ring-[#5C4033] focus-within:ring-2 focus-within:ring-[#9A5B3C] outline-none";
     topDiv.append(title, category);

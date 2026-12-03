@@ -2,12 +2,8 @@ import { dataFetch } from "./api/plantsApi.js";
 import { getData, saveData } from "./storage/storage.js";
 import { render } from "./ui/render.js";
 import { references, quantity, value } from "./ui/statics.js";
-import {
-  getCategories,
-  getExposition,
-  getWatering,
-  formula,
-} from "./state/add.js";
+import { formula } from "./state/add.js";
+import { deletePlant } from "./state/delete.js";
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
@@ -41,13 +37,32 @@ init();
 
 const addBTn = document.querySelector("#ajouter");
 
+function add(newPlant) {
+  data.push(newPlant);
+  saveData(data);
+  refresh();
+}
 addBTn.addEventListener("click", () => {
-  formula(data, (newPlant) => {
-    data.push(newPlant);
-    saveData(data);
-    render(data);
-    references(data);
-    quantity(data);
-    value(data);
-  });
+  formula(data, add);
+});
+
+function refresh() {
+  render(data);
+  references(data);
+  quantity(data);
+  value(data);
+}
+
+const plantsDiv = document.querySelector("#plants-div");
+plantsDiv.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action='delete']");
+  if (!btn) {
+    return;
+  }
+  const card = btn.closest("article");
+  const id = card.dataset.id;
+
+  data = deletePlant(data, id);
+  saveData(data);
+  refresh();
 });
