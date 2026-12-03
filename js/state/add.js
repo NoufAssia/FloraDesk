@@ -78,7 +78,7 @@ export function formula(data, add, plant) {
   inputName.type = "text";
   inputName.required = true;
   inputName.className =
-    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
+    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2 text-gray-600";
   inputName.placeholder = "Ex: Menthe Verte";
 
   const pName = document.createElement("p");
@@ -98,7 +98,7 @@ export function formula(data, add, plant) {
   inputscName.type = "text";
   inputscName.required = true;
   inputscName.className =
-    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
+    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2 text-gray-600";
   inputscName.placeholder = "Ex: Mentha spicata";
 
   const pscName = document.createElement("p");
@@ -203,14 +203,14 @@ export function formula(data, add, plant) {
   labelQuantity.htmlFor = "input-quantity";
   labelQuantity.className = "mb-1 block";
   labelQuantity.textContent = "Quantité";
-  
+
   const inputQuantity = document.createElement("input");
   inputQuantity.id = "input-quantity";
   inputQuantity.name = "input-quantity";
   inputQuantity.type = "text";
   inputQuantity.required = true;
   inputQuantity.className =
-    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
+    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2 text-gray-600";
   inputQuantity.placeholder = "Ex: 10";
 
   const pQuantity = document.createElement("p");
@@ -230,7 +230,7 @@ export function formula(data, add, plant) {
   inputPrix.type = "text";
   inputPrix.required = true;
   inputPrix.className =
-    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
+    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2 text-gray-600";
   inputPrix.placeholder = "Ex: 10";
 
   const pPrix = document.createElement("p");
@@ -250,7 +250,7 @@ export function formula(data, add, plant) {
   inputImage.type = "text";
   inputImage.inputMode = "url";
   inputImage.className =
-    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
+    "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2 text-gray-600";
   inputImage.placeholder = "Ex: https://...";
 
   const pImage = document.createElement("p");
