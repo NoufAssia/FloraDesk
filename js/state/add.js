@@ -37,7 +37,7 @@ export function getWatering(data) {
   return watering;
 }
 
-export function formula(data, add) {
+export function formula(data, add, plant) {
   const formula = document.createElement("div");
   formula.id = "parent-formula";
   formula.className =
@@ -51,7 +51,7 @@ export function formula(data, add) {
 
   const h2 = document.createElement("h2");
   h2.className = "text-xl font-bold";
-  h2.textContent = "Ajouter une plante";
+  h2.textContent = plant ? "Modifier la plante" : "Ajouter une plante";
 
   const button = document.createElement("button");
   button.className =
@@ -203,7 +203,7 @@ export function formula(data, add) {
   labelQuantity.htmlFor = "input-quantity";
   labelQuantity.className = "mb-1 block";
   labelQuantity.textContent = "Quantité";
-
+  
   const inputQuantity = document.createElement("input");
   inputQuantity.id = "input-quantity";
   inputQuantity.name = "input-quantity";
@@ -300,7 +300,7 @@ export function formula(data, add) {
 
   const submitBtn = document.createElement("button");
   submitBtn.type = "submit";
-  submitBtn.textContent = "Confirmer";
+  submitBtn.textContent = plant ? "Enregistrer" : "Confirmer";
   submitBtn.className =
     "rounded-lg bg-[#58a413] px-2 py-[6px] text-[#ffffff]  text-sm hover:bg-[#2b6902] hover:focus-within:ring-[#2b6902] focus-within:ring-2 focus-within:ring-[#58a413] outline-none";
 
@@ -311,6 +311,20 @@ export function formula(data, add) {
   div.append(divTop, form);
   formula.append(div);
   document.body.append(formula);
+
+  //modifier
+
+  if (plant) {
+    inputName.value = plant.name;
+    inputscName.value = plant.scientificName;
+    category.value = plant.category;
+    exposition.value = plant.exposition;
+    watering.value = plant.watering;
+    inputQuantity.value = plant.quantity;
+    inputPrix.value = plant.price;
+    inputImage.value = plant.image.startsWith("http") ? plant.image : "";
+  }
+
   //control
 
   button.addEventListener("click", () => {
@@ -382,7 +396,7 @@ export function formula(data, add) {
     }
 
     const newPlant = {
-      id: String(Date.now()),
+      id: plant ? plant.id : String(Date.now()),
       name: inputName.value.trim(),
       scientificName: inputscName.value.trim(),
       category: category.value,
@@ -400,8 +414,8 @@ export function formula(data, add) {
 
 //regex
 
-const nameRegex = /^[A-Za-zÀ-ÿ\s]{3,30}$/;
-const scNameRegex = /^[A-Za-zÀ-ÿ\s]{3,30}$/;
+const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{3,30}$/;
+const scNameRegex = /^[A-Za-zÀ-ÿ\s'-]{3,30}$/;
 const quantityRegex = /^(?!0+$)\d+$/;
 const priceRegex = /^(?!0+(\.0+)?$)\d+(\.\d{1,2})?$/;
 const imageRegex = /^(https?:\/\/[^\s]+)?$/;
