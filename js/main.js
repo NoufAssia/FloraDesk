@@ -22,10 +22,6 @@ async function init() {
       data = await dataFetch();
       saveData(data);
     }
-
-    getCategories(data);
-    getExposition(data);
-    getWatering(data);
     render(data);
     references(data);
     quantity(data);
@@ -46,7 +42,12 @@ init();
 const addBTn = document.querySelector("#ajouter");
 
 addBTn.addEventListener("click", () => {
-  formula(data);
+  formula(data, (newPlant) => {
+    data.push(newPlant);
+    saveData(data);
+    render(data);
+    references(data);
+    quantity(data);
+    value(data);
+  });
 });
-
-

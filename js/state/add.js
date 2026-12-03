@@ -1,3 +1,5 @@
+//extract the options
+
 export function getCategories(data) {
   const categories = [
     ...new Set(
@@ -35,7 +37,7 @@ export function getWatering(data) {
   return watering;
 }
 
-export function formula(data) {
+export function formula(data, add) {
   const formula = document.createElement("div");
   formula.id = "parent-formula";
   formula.className =
@@ -119,6 +121,8 @@ export function formula(data) {
   const firstCategory = document.createElement("option");
   firstCategory.value = "";
   firstCategory.textContent = "-- Choisir --";
+  firstCategory.disabled = true;
+  firstCategory.selected = true;
   category.append(firstCategory);
 
   getCategories(data).forEach((cate) => {
@@ -148,6 +152,8 @@ export function formula(data) {
   const firstExposition = document.createElement("option");
   firstExposition.value = "";
   firstExposition.textContent = "-- Choisir --";
+  firstExposition.disabled = true;
+  firstExposition.selected = true;
   exposition.append(firstExposition);
 
   getExposition(data).forEach((expo) => {
@@ -165,7 +171,7 @@ export function formula(data) {
   const wateringLbl = document.createElement("label");
   wateringLbl.htmlFor = "select-watering";
   wateringLbl.className = "mb-1 block";
-  wateringLbl.textContent = "Watering";
+  wateringLbl.textContent = "Arrosage";
 
   const watering = document.createElement("select");
   watering.id = "select-watering";
@@ -176,6 +182,8 @@ export function formula(data) {
   const firstWatering = document.createElement("option");
   firstWatering.value = "";
   firstWatering.textContent = "-- Choisir --";
+  firstWatering.disabled = true;
+  firstWatering.selected = true;
   watering.append(firstWatering);
 
   getWatering(data).forEach((wat) => {
@@ -203,7 +211,7 @@ export function formula(data) {
   inputQuantity.required = true;
   inputQuantity.className =
     "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
-  inputQuantity.placeholder = "EX: 1O";
+  inputQuantity.placeholder = "Ex: 10";
 
   const pQuantity = document.createElement("p");
   pQuantity.id = "quantity-error";
@@ -223,7 +231,7 @@ export function formula(data) {
   inputPrix.required = true;
   inputPrix.className =
     "w-full rounded-lg border  focus-within:ring-2 focus-within:ring-[#57b03f] outline-none p-2";
-  inputPrix.placeholder = "Ex: 1O";
+  inputPrix.placeholder = "Ex: 10";
 
   const pPrix = document.createElement("p");
   pPrix.id = "prix-error";
@@ -290,8 +298,16 @@ export function formula(data) {
   row4.className = "grid grid-cols-2 gap-4";
   row4.append(divPrix, divImage);
 
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "submit";
+  submitBtn.textContent = "Confirmer";
+  submitBtn.className =
+    "rounded-lg bg-[#58a413] px-2 py-[6px] text-[#ffffff]  text-sm hover:bg-[#2b6902] hover:focus-within:ring-[#2b6902] focus-within:ring-2 focus-within:ring-[#58a413] outline-none";
+
+  //cancel btn
+
   divTop.append(h2, button);
-  form.append(row1, row2, row3, row4);
+  form.append(row1, row2, row3, row4, submitBtn);
   div.append(divTop, form);
   formula.append(div);
   document.body.append(formula);
@@ -306,6 +322,95 @@ export function formula(data) {
       formula.remove();
     }
   });
+
+  //check regex
+
+  inputName.addEventListener("input", () => {
+    check(inputName, pName, nameRegex, "3 à 30 lettres, sans chiffres");
+  });
+
+  inputscName.addEventListener("input", () => {
+    check(inputscName, pscName, scNameRegex, "3 à 30 lettres, sans chiffres");
+  });
+  category.addEventListener("change", () => {
+    check(category, pCategory, /^.+$/, "Choisissez une catégorie");
+  });
+  exposition.addEventListener("change", () => {
+    check(exposition, pExposition, /^.+$/, "Choisissez une exposition");
+  });
+  watering.addEventListener("change", () => {
+    check(watering, pWatering, /^.+$/, "Choisissez une arrosage");
+  });
+  inputQuantity.addEventListener("input", () => {
+    check(inputQuantity, pQuantity, quantityRegex, "Nombre entier (ex:10)");
+  });
+  inputPrix.addEventListener("input", () => {
+    check(inputPrix, pPrix, priceRegex, "Prix positif");
+  });
+  inputImage.addEventListener("input", () => {
+    check(
+      inputImage,
+      pImage,
+      imageRegex,
+      "Lien invalide (http:// ou https://)",
+    );
+  });
+
+  //submit
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const results = [
+      check(inputName, pName, nameRegex, "3 à 30 lettres, sans chiffres"),
+      check(inputscName, pscName, scNameRegex, "3 à 30 lettres, sans chiffres"),
+      check(category, pCategory, /^.+$/, "Choisissez une catégorie"),
+      check(exposition, pExposition, /^.+$/, "Choisissez une exposition"),
+      check(watering, pWatering, /^.+$/, "Choisissez une arrosage"),
+      check(inputQuantity, pQuantity, quantityRegex, "Nombre entier (ex:10)"),
+      check(inputPrix, pPrix, priceRegex, "Prix positif"),
+      check(
+        inputImage,
+        pImage,
+        imageRegex,
+        "Lien invalide (http:// ou https://)",
+      ),
+    ];
+
+    if (results.includes(false)) {
+      return;
+    }
+
+    const newPlant = {
+      id: String(Date.now()),
+      name: inputName.value.trim(),
+      scientificName: inputscName.value.trim(),
+      category: category.value,
+      exposition: exposition.value,
+      watering: watering.value,
+      quantity: Number(inputQuantity.value),
+      price: Number(inputPrix.value),
+      image: inputImage.value.trim() || "./assets/images/pot-de-fleur.png",
+    };
+
+    add(newPlant);
+    formula.remove();
+  });
 }
 
-//control
+//regex
+
+const nameRegex = /^[A-Za-zÀ-ÿ\s]{3,30}$/;
+const scNameRegex = /^[A-Za-zÀ-ÿ\s]{3,30}$/;
+const quantityRegex = /^(?!0+$)\d+$/;
+const priceRegex = /^(?!0+(\.0+)?$)\d+(\.\d{1,2})?$/;
+const imageRegex = /^(https?:\/\/[^\s]+)?$/;
+
+function check(input, pError, regex, message) {
+  if (regex.test(input.value.trim())) {
+    pError.textContent = "";
+    return true;
+  }
+  pError.textContent = message;
+  return false;
+}
