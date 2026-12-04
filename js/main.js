@@ -6,6 +6,33 @@ import { formula } from "./state/add.js";
 import { deletePlant } from "./state/delete.js";
 import { edit } from "./state/edit.js";
 import { showPlants } from "./state/filterBar.js";
+// import {meteo} from "./ui/meteo.js";
+import { cityMeteo } from "./api/meteoApi.js";
+// meteo();
+
+const meteoInput = document.querySelector("#meteo-search");
+
+
+
+
+  meteoInput.addEventListener("change", async() => {
+    const searchText = meteoInput.value.trim().toLowerCase();
+    if(!searchText)
+      {
+        return;
+      }
+      try{
+
+      const weather = await cityMeteo(searchText);
+      console.log(weather);
+      }
+      catch (error){
+        console.error("Impossible de récupérer la météo", error);
+      }
+  });
+
+
+
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
