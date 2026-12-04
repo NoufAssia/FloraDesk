@@ -1,8 +1,11 @@
-const parent = document.querySelector("#plants-div");
+export function deletePlant(data, id) {
+  const plant = data.find((plant) => plant.id === id);
 
-parent.addEventListener("click", (e) =>{
-    const target = e.target.closest("#Supprimer");
-    if(target){
-        
-    }
-})
+  const answer = prompt(`Êtes-vous sûr de vouloir supprimer ${plant.name}? (Tapez oui)`);
+
+  if (answer === null || answer.trim().toLowerCase() !== "oui") {
+    return data;
+  }
+
+  return data.filter((plant) => plant.id !== id);
+}

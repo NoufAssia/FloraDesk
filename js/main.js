@@ -2,12 +2,9 @@ import { dataFetch } from "./api/plantsApi.js";
 import { getData, saveData } from "./storage/storage.js";
 import { render } from "./ui/render.js";
 import { references, quantity, value } from "./ui/statics.js";
-import {
-  getCategories,
-  getExposition,
-  getWatering,
-  formula,
-} from "./state/add.js";
+import { formula } from "./state/add.js";
+import { deletePlant } from "./state/delete.js";
+import { edit } from "./state/edit.js";
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
@@ -39,15 +36,60 @@ async function init() {
 }
 init();
 
+//refresh data
+
+function refresh() {
+  render(data);
+  references(data);
+  quantity(data);
+  value(data);
+}
+
+//control add buttons
+
 const addBTn = document.querySelector("#ajouter");
 
+function add(newPlant) {
+  data.push(newPlant);
+  saveData(data);
+  refresh();
+}
 addBTn.addEventListener("click", () => {
-  formula(data, (newPlant) => {
-    data.push(newPlant);
-    saveData(data);
-    render(data);
-    references(data);
-    quantity(data);
-    value(data);
-  });
+  formula(data, add);
+});
+
+// control delete buttons
+
+const plantsDiv = document.querySelector("#plants-div");
+plantsDiv.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action='delete']");
+  if (!btn) {
+    return;
+  }
+  const card = btn.closest("article");
+  const id = card.dataset.id;
+
+  data = deletePlant(data, id);
+  saveData(data);
+  refresh();
+});
+
+// control modifier buttons
+
+function modifier(editedplant) {
+  data = edit(data, editedplant);
+  saveData(data);
+  refresh();
+}
+
+plantsDiv.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action='modifier']");
+  if (!btn) {
+    return;
+  }
+  const card = btn.closest("article");
+  const id = card.dataset.id;
+  const plant = data.find((plant) => plant.id === id);
+
+  formula(data, modifier, plant);
 });

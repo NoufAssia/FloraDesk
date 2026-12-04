@@ -4,7 +4,6 @@ const filterBar = document.querySelector("#filter-bar");
 const search = document.querySelector("#search");
 const category = document.querySelector("#category");
 const filters = document.querySelector("#filters");
-const addBTn = document.querySelector("#ajouter");
 
 export function custom(e){
     const target = e.target;
