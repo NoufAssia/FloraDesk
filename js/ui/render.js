@@ -39,8 +39,12 @@ export function render(data) {
     midDiv.className = "flex flex-row  justify-between px-2";
 
     const quantity = document.createElement("span");
-    quantity.innerHTML = `<i class=" codicon codicon-package !text-2xl !text-[#58a413] !font-bold"></i>${plant.quantity}`;
+    quantity.innerHTML = ` <i class="fa-solid fa-box-open !text-2xl !text-[#58a413] !font-bold"></i>${plant.quantity}`
+
     quantity.className = " flex items-center gap-2 text-sm text-gray-700 font-bold";
+  
+
+
 
     const alertBadge = document.createElement("div");
     alertBadge.textContent = "Stock critique";
