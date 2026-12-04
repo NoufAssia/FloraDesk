@@ -1,10 +1,11 @@
 import { dataFetch } from "./api/plantsApi.js";
 import { getData, saveData } from "./storage/storage.js";
-import { render } from "./ui/render.js";
+// import { render } from "./ui/render.js";
 import { references, quantity, value } from "./ui/statics.js";
 import { formula } from "./state/add.js";
 import { deletePlant } from "./state/delete.js";
 import { edit } from "./state/edit.js";
+import { showPlants } from "./state/filterBar.js";
 
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
@@ -19,10 +20,7 @@ async function init() {
       data = await dataFetch();
       saveData(data);
     }
-    render(data);
-    references(data);
-    quantity(data);
-    value(data);
+    refresh();
 
     console.log("success", data);
   } catch (error) {
@@ -39,7 +37,7 @@ init();
 //refresh data
 
 function refresh() {
-  render(data);
+  showPlants(data);
   references(data);
   quantity(data);
   value(data);
