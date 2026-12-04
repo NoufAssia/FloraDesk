@@ -5,7 +5,7 @@ export function render(data) {
 
   if (data.length === 0) {
     plantsDiv.textContent = "Aucune plante trouvée";
-    plantsDiv.classList.add("text-gray-700");
+    plantsDiv.className = "text-gray-700 text-center mt-10 col-span-full w-full";
     return;
   }
   data.forEach((plant) => {
@@ -20,38 +20,48 @@ export function render(data) {
     img.className = "w-full h-40 object-cover rounded-lg";
 
     const topDiv = document.createElement("div");
-    topDiv.className = "flex flex-row px-2 w-full justify-between";
+    topDiv.className = "flex flex-col px-2 w-full justify-between";
 
     const title = document.createElement("h3");
     title.textContent = plant.name;
-    title.className = "font-bold text-md text-center ";
+    title.className = "font-bold text-md text-left ";
+
+    const scName = document.createElement("h4");
+    scName.textContent = plant.scientificName;
+    scName.className = "text-xs text-left";
 
     const category = document.createElement("span");
     category.textContent = plant.category;
-    category.className = "p-2 rounded-2xl w-fit  bg-[#57b03f]/20 text-xs ";
+    category.className =
+      " inline p-2 rounded-2xl w-fit h-fit bg-[#57b03f]/20 text-xs ";
 
     const midDiv = document.createElement("div");
     midDiv.className = "flex flex-row  justify-between px-2";
 
     const quantity = document.createElement("span");
-    quantity.textContent = `Stock: ${plant.quantity}`;
-    quantity.className = "text-sm text-gray-700 font-bold";
-
-    const prix = document.createElement("span");
-    prix.textContent = `Prix: ${plant.price} DH`;
-    prix.className = "text-sm text-gray-700 font-bold";
-
-    const textDiv = document.createElement("div");
-    textDiv.className = "flex flex-col  justify-between gap-3 ";
+    quantity.innerHTML = `<i class=" codicon codicon-package !text-2xl !text-[#58a413] !font-bold"></i>${plant.quantity}`;
+    quantity.className = " flex items-center gap-2 text-sm text-gray-700 font-bold";
 
     const alertBadge = document.createElement("div");
     alertBadge.textContent = "Stock critique";
-    alertBadge.className = " hidden p-2 rounded-2xl w-fit  bg-red-300 text-xs self-start ";
+    alertBadge.className =
+      "inline hidden p-2 rounded-2xl w-fit  bg-red-300 text-xs self-start ";
 
-    if(plant.quantity <= 5){
-        alertBadge.classList.toggle("hidden");
-        quantity.classList.toggle("text-red-500") ;
+    const i = quantity.querySelector("i");
+    const red = plant.quantity <= 5;
+
+
+    if (plant.quantity <= 5) {
+      alertBadge.classList.toggle("hidden");
+      i.classList.toggle(red? "!text-red-500" : "!text-[#58a413]");
     }
+
+    const prix = document.createElement("span");
+    prix.innerHTML = `<i class="fa-sharp fa-solid fa-coins !text-2xl !text-[#ffd43b]"></i>${plant.price} DH`;
+    prix.className = " flex items-center gap-2 text-sm text-gray-700 font-bold";
+
+    const textDiv = document.createElement("div");
+    textDiv.className = "flex flex justify-between gap-3  px-3 pb-2";
 
     const div = document.createElement("div");
     div.className = "flex flex-row  justify-center gap-3 px-2";
@@ -67,11 +77,11 @@ export function render(data) {
     deleteBtn.dataset.action = "delete";
     deleteBtn.className =
       "rounded-lg bg-[#9A5B3C] px-2 py-[6px] text-[#ffffff] text-sm hover:bg-[#5C4033] hover:focus-within:ring-[#5C4033] focus-within:ring-2 focus-within:ring-[#9A5B3C] outline-none";
-    topDiv.append(title, category);
+    topDiv.append(title, scName);
     div.append(editBtn, deleteBtn);
-    textDiv.append(quantity, prix);
-    midDiv.append(textDiv, alertBadge);
-    card.append(img, topDiv, midDiv, div);
+    textDiv.append(prix, quantity);
+    midDiv.append(category, alertBadge);
+    card.append(img, topDiv, midDiv, textDiv, div);
     plantsDiv.append(card);
   });
 }
