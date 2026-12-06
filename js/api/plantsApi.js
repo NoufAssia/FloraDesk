@@ -1,9 +1,8 @@
 export async function dataFetch() {
   try {
     // console.log("fech strated");
-    // new Response(null, { status: 500 });
-    const response = await fetch("/data/plants.json");
 
+    const response = await fetch("/data/plants.json");
     // console.log("http status", response.status);
     // console.log("http ok", response.ok);
     if (!response.ok) {
