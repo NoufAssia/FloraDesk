@@ -13,7 +13,7 @@ export function render(data) {
     data.forEach((plant) => {
       const card = document.createElement("article");
 
-      card.className = "border rounded-xl p-2 flex flex-col gap-2";
+      card.className = "border border-gray-200 rounded-xl p-2 flex flex-col gap-2";
       card.dataset.id = plant.id;
 
       const img = document.createElement("img");
