@@ -5,11 +5,10 @@ async function villeCoordonnees(city){
 
         if(!response.ok)
         {
-            throw new Error(`Geocoding api request fail ${response.status}`);
+            throw new Error(`Service indisponible ${response.status}`);
         }
         const data =  await response.json();
-        console.log(data.results.length);
-        if (data.results[0] ===  undefined)
+        if (!data.results)
         {
             throw new Error("Ville introuvable");
         }
@@ -18,8 +17,11 @@ async function villeCoordonnees(city){
 
     }
     catch(error){
-        console.log("geo coordonee error",error )
-        throw (error)
+        console.log(error);
+        if(error instanceof TypeError){
+            throw new Error("Erreur réseau");
+        }
+        throw error;
     }
 }
 
@@ -28,13 +30,16 @@ async function coordonneesMeteo(latitude, longitude){
          const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,pressure_msl,wind_speed_10m,precipitation,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`);
 
             if(!response.ok){
-                throw new Error(`city meteo fail ${response.status}`)
+                throw new Error(`Service indisponible ${response.status}`)
             }
             const data =  await response.json();
             return data;
         }
         catch(error){
-            console.log("meteo error", error)
+            console.log(error);
+            if(error instanceof TypeError){
+            throw new Error("Erreur réseau");
+        }
             throw (error);
         }
 }
@@ -42,15 +47,8 @@ async function coordonneesMeteo(latitude, longitude){
 
 export async function cityMeteo(city){
     const fetchOne = await villeCoordonnees(city);
-    if(!fetchOne)
-    {
-        return false;
-    }
     const fetchTwo = await coordonneesMeteo(fetchOne.latitude, fetchOne.longitude);
-    if(!fetchTwo)
-    {
-        return false;
-    }
     return fetchTwo;
 }
+
 
