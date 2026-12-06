@@ -16,6 +16,7 @@ meteoControl();
 // const loading = document.querySelector("#loading");
 const errorDiv = document.querySelector("#error-div");
 const errorMsg = document.querySelector("#error-message");
+
 // const retryBtn = document.querySelector("#retry-btn");
 
 let data = [];
