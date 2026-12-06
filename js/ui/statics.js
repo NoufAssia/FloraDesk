@@ -12,7 +12,7 @@ export function quantity(data) {
 }
 
 export function value(data) {
-  const total = data.reduce((total, plant) => total + plant.price, 0);
+  const total = data.reduce((total, plant) => total + plant.price  * plant.quantity, 0);
   tValue.textContent = `${total} DH`;
 }
 
