@@ -3,7 +3,8 @@ const tQuantity = document.querySelector("#total-quantity");
 const tValue = document.querySelector("#total-value");
 
 export function references(data) {
-  tReferences.textContent = data.length;
+  const enStock = data.filter((plant) => plant.quantity > 0)
+  tReferences.textContent = enStock.length;
 }
 
 export function quantity(data) {
