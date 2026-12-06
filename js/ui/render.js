@@ -1,5 +1,5 @@
 const plantsDiv = document.querySelector("#plants-div");
-const error = document.querySelector("#plant-error-message");
+const error = document.querySelector("#error-message");
 
 export function render(data) {
   plantsDiv.innerHTML = "";

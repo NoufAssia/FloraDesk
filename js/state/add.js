@@ -20,7 +20,7 @@ export function getExposition(data) {
       }),
     ),
   ];
-  console.log("exposition", exposition);
+  // console.log("exposition", exposition);
   return exposition;
 }
 
@@ -33,7 +33,7 @@ export function getWatering(data) {
     ),
   ];
 
-  console.log("watering", watering);
+  // console.log("watering", watering);
   return watering;
 }
 
