@@ -49,7 +49,7 @@ export function render(data) {
       const alertBadge = document.createElement("div");
       alertBadge.textContent = "Stock critique";
       alertBadge.className =
-        "inline hidden p-2 rounded-2xl w-fit  bg-red-300 text-xs self-start ";
+        " hidden p-2 rounded-2xl w-fit  bg-red-300 text-xs self-start ";
 
       const i = quantity.querySelector("i");
       const red = plant.quantity <= 5;
