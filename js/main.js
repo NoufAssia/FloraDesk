@@ -13,11 +13,8 @@ meteoControl();
 
 
 
-// const loading = document.querySelector("#loading");
-const errorDiv = document.querySelector("#error-div");
 const errorMsg = document.querySelector("#error-message");
-
-// const retryBtn = document.querySelector("#retry-btn");
+const addBTn = document.querySelector("#ajouter");
 
 let data = [];
 async function init() {
@@ -31,12 +28,10 @@ async function init() {
 
     console.log("success", data);
   } catch (error) {
+    addBTn.disabled = true;
     console.error("failed", error.message);
     errorMsg.textContent = error.message;
-    errorDiv.classList.remove("hidden");
-    // retryBtn.addEventListener("click", () => {
-    //   window.location.reload();
-    // });
+
   }
 }
 init();
@@ -52,7 +47,7 @@ function refresh() {
 
 //control add buttons
 
-const addBTn = document.querySelector("#ajouter");
+
 
 function add(newPlant) {
   data.push(newPlant);
